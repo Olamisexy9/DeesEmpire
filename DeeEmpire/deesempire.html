@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeesEmpire | Wholesome Bakes & Refreshing Drinks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Raleway:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bakery: {
+                            cream: '#FFF9F1',
+                            gold: '#D4AF37',
+                            chocolate: '#3D2B1F',
+                            tan: '#C5A059'
+                        },
+                        refresh: {
+                            ruby: '#9B111E',
+                            mint: '#98FF98',
+                            sky: '#E0F4FF'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        display: ['Raleway', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(61,43,31,0.7) 0%, rgba(155,17,30,0.5) 100%);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+        .animate-fade {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-bakery-cream font-sans text-bakery-chocolate">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass border-b border-bakery-tan/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 bg-bakery-gold rounded-full flex items-center justify-center mr-2 shadow-lg">
+                        <img src="images/logo.png" height="50px" width="50px" class="rounded-full flex items-center justify-center mr-2 shadow-lg"></i>
+                    </div>
+                    <span class="font-display font-bold text-2xl tracking-tighter text-bakery-chocolate">Dees<span class="text-refresh-ruby">Empire</span></span>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-widest">
+                    <button onclick="navigateTo('home')" class="nav-link text-bakery-chocolate">Home</button>
+                    <button onclick="navigateTo('about')" class="nav-link text-bakery-chocolate">About Us</button>
+                    <button onclick="navigateTo('gallery')" class="nav-link text-bakery-chocolate">Gallery</button>
+                    <button onclick="navigateTo('contact')" class="nav-link text-bakery-chocolate">Contact</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-bakery-chocolate">
+                        <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-bakery-tan/20 px-4 py-6 flex flex-col space-y-4 shadow-xl">
+            <button onclick="navigateTo('home')" class="text-left font-bold text-bakery-chocolate">Home</button>
+            <button onclick="navigateTo('about')" class="text-left font-bold text-bakery-chocolate">About Us</button>
+            <button onclick="navigateTo('gallery')" class="text-left font-bold text-bakery-chocolate">Gallery</button>
+            <button onclick="navigateTo('contact')" class="text-left font-bold text-bakery-chocolate">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Containers -->
+    <div id="page-content" class="pt-20">
+        <!-- Content will be injected here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-bakery-chocolate text-bakery-cream pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/10 pb-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center mb-4">
+                    <div class="w-8 h-8 bg-bakery-gold rounded-full flex items-center justify-center mr-2">
+                        <i class="fa-solid fa-cookie-bite text-bakery-chocolate text-sm"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl">DeesEmpire</span>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">Crafting wholesome bakes and refreshing natural drinks with love since 2020.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-bakery-gold uppercase text-xs tracking-widest">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><button onclick="navigateTo('home')" class="hover:text-white transition">Home</button></li>
+                    <li><button onclick="navigateTo('about')" class="hover:text-white transition">Story</button></li>
+                    <li><button onclick="navigateTo('gallery')" class="hover:text-white transition">Our Menu</button></li>
+                    <li><button onclick="navigateTo('contact')" class="hover:text-white transition">Ordering</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-bakery-gold uppercase text-xs tracking-widest">Connect</h4>
+                <div class="flex space-x-4 text-xl">
+                    <a href="#" class="hover:text-refresh-ruby transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-refresh-ruby transition"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-refresh-ruby transition"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4 text-bakery-gold uppercase text-xs tracking-widest">Newsletter</h4>
+                <div class="flex">
+                    <input type="text" placeholder="Email address" class="bg-white/10 border-none px-4 py-2 text-sm rounded-l focus:ring-1 focus:ring-bakery-gold w-full">
+                    <button class="bg-bakery-gold text-bakery-chocolate px-4 py-2 rounded-r hover:bg-yellow-500 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center pt-8 text-xs text-gray-500">
+            &copy; 2024 DeesEmpire. All Rights Reserved. Designed with Taste.
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="hidden fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-4 cursor-zoom-out" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" class="max-w-full max-h-full rounded shadow-2xl">
+    </div>
+
+    <script>
+        // Pages Data & Templates
+        const PAGES = {
+            home: `
+                <section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 z-0">
+                        <img src="images/collection2.png?auto=format&fit=crop&q=80&w=2000" class="w-full h-full object-cover" alt="Bakery Background">
+                        
+                        <div class="absolute inset-0 hero-gradient"></div>
+                    </div>
+                    <div class="relative z-10 text-center px-4 animate-fade">
+                        <h1 class="text-bakery-cream font-display text-5xl md:text-7xl font-bold mb-6 leading-tight">Wholesome Bakes.<br><span class="text-bakery-gold">Refreshing Drinks.</span></h1>
+                        <p class="text-bakery-cream/90 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light">Experience the perfect harmony of freshly kneaded Bread, Chicken/Fish Pie, Doughnuts, Egg Roll, Shawarma and chilled Drinks. Always at DeesEmpire.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-4">
+                            <button onclick="navigateTo('gallery')" class="bg-bakery-gold text-bakery-chocolate px-10 py-4 rounded-full font-bold shadow-xl hover:bg-white transition-all transform hover:-translate-y-1">Order Now</button>
+                            <button onclick="navigateTo('about')" class="bg-white/10 backdrop-blur-md text-white border border-white/30 px-10 py-4 rounded-full font-bold hover:bg-white/20 transition-all">Our Story</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-24 max-w-7xl mx-auto px-4">
+                    <div class="text-center mb-16">
+                        <h2 class="text-bakery-gold uppercase tracking-[0.3em] text-sm font-bold mb-2">The Collection</h2>
+                        <h3 class="text-4xl font-display font-bold">Our Most Loved Treats</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                        <div class="product-card group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-lg transition-all hover:shadow-2xl">
+                            <div class="h-64 overflow-hidden relative">
+                                <img src="images/cake2.png?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500" alt="Cakes">
+                                <div class="absolute top-4 right-4 bg-refresh-ruby text-white text-xs font-bold px-3 py-1 rounded-full">Signature</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-xl font-bold mb-2">Artisan Cakes</h4>
+                                <p class="text-gray-500 text-sm mb-4">Moist, flavorful, and decorated to perfection for your special moments.</p>
+                                <span class="text-bakery-gold font-bold">Explore Cakes &rarr;</span>
+                            </div>
+                        </div>
+                        <div class="product-card group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-lg transition-all hover:shadow-2xl">
+                            <div class="h-64 overflow-hidden relative">
+                                <img src="images/drinks.png?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500" alt="Zobo Drink">
+                                <div class="absolute top-4 right-4 bg-refresh-mint text-bakery-chocolate text-xs font-bold px-3 py-1 rounded-full">Natural</div>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-xl font-bold mb-2">Chilled Drinks</h4>
+                                <p class="text-gray-500 text-sm mb-4">Our secret fresh drinks, served ice-cold for ultimate refreshment.</p>
+                                <span class="text-bakery-gold font-bold">Drink Menu &rarr;</span>
+                            </div>
+                        </div>
+                        <div class="product-card group cursor-pointer overflow-hidden rounded-2xl bg-white shadow-lg transition-all hover:shadow-2xl">
+                            <div class="h-64 overflow-hidden relative">
+                                <img src="images/chin.jpeg?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover transition-transform duration-500" alt="Bread">
+                            </div>
+                            <div class="p-6">
+                                <h4 class="text-xl font-bold mb-2">Crunchy Chin-Chin</h4>
+                                <p class="text-gray-500 text-sm mb-4">Soft, chrunchy, and delicious chinchin. The wholesome choice for every family table.</p>
+                                <span class="text-bakery-gold font-bold">View More &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="bg-refresh-sky py-20 px-4 mb-20">
+                    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-12">
+                        <div class="md:w-1/2">
+                            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80&w=800" class="rounded-3xl shadow-2xl border-8 border-white" alt="Chef">
+                        </div>
+                        <div class="md:w-1/2">
+                            <h2 class="text-3xl font-display font-bold mb-6 text-bakery-chocolate">From Home Kitchen to Beloved Brand</h2>
+                            <p class="text-gray-600 mb-8 leading-relaxed">DeesEmpire began with a simple whisk and a big dream. We believe that food should not only taste good but feel good. That's why every pastry and every bottle of juice is crafted with premium natural ingredients.</p>
+                            <button onclick="navigateTo('about')" class="text-refresh-ruby font-bold border-b-2 border-refresh-ruby pb-1 hover:text-bakery-chocolate hover:border-bakery-chocolate transition">Read our full story</button>
+                        </div>
+                    </div>
+                </section>
+            `,
+            about: `
+                <section class="py-20 animate-fade">
+                    <div class="max-w-4xl mx-auto px-4 text-center">
+                        <h2 class="text-bakery-gold uppercase tracking-[0.3em] text-sm font-bold mb-4">Our Essence</h2>
+                        <h1 class="text-5xl font-display font-bold mb-10">Crafting Joy in Every Bite</h1>
+                        <div class="prose prose-lg mx-auto text-gray-600 leading-relaxed space-y-6">
+                            <p>Founded on the principles of quality, integrity, and warmth, DeesEmpire is more than a bakery—it's a destination for those who appreciate the finer, simpler things in life. Our journey started in a small home kitchen where the smell of fresh cinnamon and vanilla was a constant companion.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-16 text-left">
+                                <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-bakery-gold">
+                                    <h3 class="font-bold text-bakery-chocolate mb-2 text-xl italic">Our Mission</h3>
+                                    <p class="text-sm">To provide premium, wholesome baked goods and natural refreshments that enhance the daily lives and celebrations of our community.</p>
+                                </div>
+                                <div class="bg-white p-8 rounded-2xl shadow-sm border-l-4 border-refresh-ruby">
+                                    <h3 class="font-bold text-bakery-chocolate mb-2 text-xl italic">Our Vision</h3>
+                                    <p class="text-sm">To be the most trusted household name for refreshments, recognized for our commitment to natural ingredients and exceptional taste.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-bakery-chocolate py-24 text-white">
+                    <div class="max-w-7xl mx-auto px-4 text-center">
+                        <h2 class="text-4xl font-display font-bold mb-16">The Ingredients of Success</h2>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mb-4 text-bakery-gold text-3xl">
+                                    <i class="fa-solid fa-wheat-awn"></i>
+                                </div>
+                                <h4 class="font-bold">Organic Flour</h4>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mb-4 text-refresh-ruby text-3xl">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </div>
+                                <h4 class="font-bold">Fresh Hibiscus</h4>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mb-4 text-bakery-gold text-3xl">
+                                    <i class="fa-solid fa-droplet"></i>
+                                </div>
+                                <h4 class="font-bold">Pure Honey</h4>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mb-4 text-refresh-mint text-3xl">
+                                    <i class="fa-solid fa-leaf"></i>
+                                </div>
+                                <h4 class="font-bold">Natural Mint</h4>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+            gallery: `
+                <section class="py-20 animate-fade px-4">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h1 class="text-5xl font-display font-bold mb-4">The Gallery</h1>
+                            <p class="text-gray-500">A visual feast of our recent creations</p>
+                        </div>
+                        
+                        <!-- Filter Tabs -->
+                        <div class="flex flex-wrap justify-center gap-4 mb-12">
+                            <button onclick="filterGallery('all')" class="gallery-tab active bg-bakery-chocolate text-white px-6 py-2 rounded-full text-sm font-bold shadow-md transition-all">All</button>
+                            <button onclick="filterGallery('cakes')" class="gallery-tab border border-bakery-tan px-6 py-2 rounded-full text-sm font-bold hover:bg-bakery-cream transition-all">Cakes</button>
+                            <button onclick="filterGallery('drinks')" class="gallery-tab border border-bakery-tan px-6 py-2 rounded-full text-sm font-bold hover:bg-bakery-cream transition-all">Natural Drinks</button>
+                            <button onclick="filterGallery('pastries')" class="gallery-tab border border-bakery-tan px-6 py-2 rounded-full text-sm font-bold hover:bg-bakery-cream transition-all">Pastries</button>
+                        </div>
+
+                        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                            <!-- Items Injected by JS -->
+                        </div>
+                    </div>
+                </section>
+            `,
+            contact: `
+                <section class="py-20 animate-fade px-4">
+                    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+                        <div>
+                            <h2 class="text-bakery-gold uppercase tracking-[0.3em] text-sm font-bold mb-4">Reach Out</h2>
+                            <h1 class="text-5xl font-display font-bold mb-8">Place Your Order</h1>
+                            <p class="text-gray-600 mb-10 leading-relaxed">Whether it's a birthday cake, a bulk office refreshment order, or a simple craving—we are ready to serve you.</p>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-12 h-12 bg-refresh-ruby text-white rounded-full flex items-center justify-center flex-shrink-0 text-xl shadow-lg">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-bakery-chocolate">Call or WhatsApp</h4>
+                                        <p class="text-sm text-gray-500">+234 810 413 6269</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-6">
+                                    <div class="w-12 h-12 bg-bakery-gold text-white rounded-full flex items-center justify-center flex-shrink-0 text-xl shadow-lg">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-bakery-chocolate">Email Us</h4>
+                                        <p class="text-sm text-gray-500">info@deesempire.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-6">
+                                    <div class="w-12 h-12 bg-refresh-mint text-bakery-chocolate rounded-full flex items-center justify-center flex-shrink-0 text-xl shadow-lg">
+                                        <i class="fa-solid fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-bakery-chocolate">Operating Hours</h4>
+                                        <p class="text-sm text-gray-500">Mon - Sat: 8 AM - 6 PM</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl border border-bakery-tan/10">
+                            <form onsubmit="event.preventDefault(); alert('Message sent successfully! We will contact you shortly.');">
+                                <div class="mb-6">
+                                    <label class="block text-xs font-bold text-bakery-chocolate uppercase tracking-widest mb-2">Full Name</label>
+                                    <input type="text" required class="w-full bg-bakery-cream border-none px-4 py-3 rounded-xl focus:ring-2 focus:ring-bakery-gold outline-none text-sm" placeholder="John Doe">
+                                </div>
+                                <div class="mb-6">
+                                    <label class="block text-xs font-bold text-bakery-chocolate uppercase tracking-widest mb-2">Email Address</label>
+                                    <input type="email" required class="w-full bg-bakery-cream border-none px-4 py-3 rounded-xl focus:ring-2 focus:ring-bakery-gold outline-none text-sm" placeholder="john@example.com">
+                                </div>
+                                <div class="mb-8">
+                                    <label class="block text-xs font-bold text-bakery-chocolate uppercase tracking-widest mb-2">How can we help?</label>
+                                    <textarea rows="4" required class="w-full bg-bakery-cream border-none px-4 py-3 rounded-xl focus:ring-2 focus:ring-bakery-gold outline-none text-sm" placeholder="I'd like to order a chocolate cake..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-bakery-chocolate text-white py-4 rounded-xl font-bold shadow-xl hover:bg-bakery-tan transition-all">Send Message</button>
+                            </form>
+                            <div class="mt-8 flex items-center justify-center gap-4">
+                                <div class="h-px flex-1 bg-gray-100"></div>
+                                <span class="text-xs text-gray-400 uppercase font-bold tracking-widest">Or</span>
+                                <div class="h-px flex-1 bg-gray-100"></div>
+                            </div>
+                            <button class="w-full mt-8 bg-[#25D366] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> Chat on WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        const GALLERY_ITEMS = [
+            { id: 1, cat: 'cakes', url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&q=80&w=400', title: 'Velvet Dream Cake' },
+            { id: 2, cat: 'drinks', url: 'images/zobo.jpg?auto=format&fit=crop&q=80&w=400', title: 'Ruby Zobo' },
+            { id: 3, cat: 'pastries', url: 'https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&q=80&w=400', title: 'Glazed Cupcakes' },
+            { id: 4, cat: 'cakes', url: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&q=80&w=400', title: 'Buttercream Special' },
+            { id: 5, cat: 'pastries', url: 'images/pie.jpeg?auto=format&fit=crop&q=80&w=400', title: 'Golden Pies' },
+            { id: 6, cat: 'drinks', url: 'images/soyamilk1.png?auto=format&fit=crop&q=80&w=400', title: 'Fresh Soya Milk' },
+            { id: 7, cat: 'pastries', url: 'images/chi.png?auto=format&fit=crop&q=80&w=400', title: 'chrunchy Chin-chin' },
+            { id: 8, cat: 'cakes', url: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&q=80&w=400', title: 'Occasion Tier' },
+            { id: 9, cat: 'pastries', url: 'images/eggrol.jpeg?auto=format&fit=crop&q=80&w=400', title: 'Tasty Eggroll' },
+            { id: 10, cat: 'pastries', url: 'images/shawarma1.png?auto=format&fit=crop&q=80&w=400', title: 'Delicious Shawarma' },
+            { id: 11, cat: 'pastries', url: 'images/gnut.jpeg?auto=format&fit=crop&q=80&w=400', title: 'chrunchy Ground Nut' },
+            { id: 12, cat: 'drinks', url: 'images/ck.jpg?auto=format&fit=crop&q=80&w=400', title: 'Chilled Soft Drinks' }
+        ];
+
+        function navigateTo(pageId) {
+            const content = document.getElementById('page-content');
+            content.innerHTML = PAGES[pageId];
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            if(pageId === 'gallery') {
+                filterGallery('all');
+            }
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function filterGallery(category) {
+            const grid = document.getElementById('gallery-grid');
+            const items = category === 'all' ? GALLERY_ITEMS : GALLERY_ITEMS.filter(i => i.cat === category);
+            
+            grid.innerHTML = items.map(item => `
+                <div class="group relative overflow-hidden rounded-xl cursor-zoom-in aspect-square shadow-sm animate-fade" onclick="openLightbox('${item.url}')">
+                    <img src="${item.url}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125" alt="${item.title}">
+                    <div class="absolute inset-0 bg-bakery-chocolate/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4 text-center">
+                        <span class="text-bakery-gold text-xs font-bold uppercase tracking-widest mb-1">${item.cat}</span>
+                        <h4 class="text-white font-bold text-sm">${item.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update tab styles
+            const tabs = document.querySelectorAll('.gallery-tab');
+            tabs.forEach(tab => {
+                if(tab.innerText.toLowerCase().includes(category) || (category === 'all' && tab.innerText === 'All')) {
+                    tab.classList.add('bg-bakery-chocolate', 'text-white');
+                    tab.classList.remove('border-bakery-tan');
+                } else {
+                    tab.classList.remove('bg-bakery-chocolate', 'text-white');
+                    tab.classList.add('border-bakery-tan');
+                }
+            });
+        }
+
+        function openLightbox(url) {
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            img.src = url;
+            lb.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize Home Page
+        window.onload = () => navigateTo('home');
+    </script>
+</body>
+</html>
